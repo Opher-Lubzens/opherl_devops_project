@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  hello_world_flask:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_NAME: mydatabase
+      DB_USER: user
+      DB_PASSWORD: password
+      depends_on: db
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: mydatabase
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      volumes: "/var/lib/postgresql/data"

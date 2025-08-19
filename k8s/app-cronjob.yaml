@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: opherl-cronjob
+  namespace: hello-opherl-minikube
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: image-updater
+              image: python:3.12
+              imagePullPolicy: Always
+              command:
+              - /bin/sh
+              - -c
+              - date
+          restartPolicy: OnFailure

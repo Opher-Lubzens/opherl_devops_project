@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opherl-configmap
+  namespace: hello-opherl-minikube
+data:
+  test_var: "15"
